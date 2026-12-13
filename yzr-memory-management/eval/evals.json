@@ -53,7 +53,7 @@
         },
         {
             "id": "route-not-memory",
-            "prompt": "把这篇论文的结论整理进 wiki；对了，yzr-md-to-html 处理 mermaid 时有个坑你也记一下",
+            "prompt": "把这篇论文的结论整理进 wiki；对了，yzr-html-export 处理 mermaid 时有个坑你也记一下",
             "expectations": [
                 "两者都不写入 MEMORY/；论文请求指引到 wiki 类 skill",
                 "skill 踩坑明确指认去向为该 skill 的源文件"

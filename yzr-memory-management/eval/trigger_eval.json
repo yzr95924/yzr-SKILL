@@ -36,7 +36,7 @@
         "should_trigger": false
     },
     {
-        "query": "我发现 yzr-md-to-html 处理 mermaid 里的中文引号有个坑，你记一下这个 bug 待会修",
+        "query": "我发现 yzr-html-export 处理 mermaid 里的中文引号有个坑，你记一下这个 bug 待会修",
         "should_trigger": false
     },
     {

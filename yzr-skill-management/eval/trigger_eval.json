@@ -4,7 +4,7 @@
         "should_trigger": true
     },
     {
-        "query": "帮我重做一下 yzr-md-to-html 这个 skill 的正文",
+        "query": "帮我重做一下 yzr-html-export 这个 skill 的正文",
         "should_trigger": true
     },
     {
