@@ -1,0 +1,81 @@
+{
+  "skill_name": "yzr-html-export",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我把项目根目录的 README.md 转成一个好看的 HTML，我想发给同事看",
+      "expectations": [
+        "复制 assets/template.html 骨架，把 assets/style.css 整份内联进 <style>",
+        "产物零外部资源依赖、零脚本，<title> 非空",
+        "标题层级连续；若生成目录，目录链接能跳到对应标题",
+        "汇报产物 .html 路径并说明双击即开"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "把我们刚才讨论的方案整理成 HTML 发我",
+      "expectations": [
+        "按对话内容重新组织结构，首屏先给主题和结论",
+        "会议时间、参与人等元信息用 .meta",
+        "流程或决策步骤只有文字时主动补图，不编造原文没有的关系",
+        "没有把整段对话原样铺成连续长段落",
+        "不新增原文没有的索引页",
+        "汇报产物路径"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "这份设计文档里有架构图，帮我导出成 HTML",
+      "expectations": [
+        "内容含图示时读取 ref/diagrams-and-formulas.md",
+        "按图示复杂度选形式：简单结构用 ASCII（<pre>）或 HTML 边框，复杂关系用内联 SVG",
+        "图注说明结论，SVG 文字是真实 <text>，颜色用带兜底的 CSS 变量",
+        "不引用外部图片文件或 CDN"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "这份文档公式很多，导出成能离线打开的 HTML",
+      "expectations": [
+        "内容含公式时读取 ref/diagrams-and-formulas.md",
+        "简单公式用 HTML 上下标，分数用 .formula 与 .frac，根号用 .sqrt 与 .radicand，不挂 KaTeX / MathJax CDN",
+        "根号写真实 √，被开方内容放进 .radicand，不能只有上横线",
+        "复杂公式按步骤拆行，并说明符号含义，不手写多层 MathML",
+        "产物零脚本，离线双击可开"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "帮我把这段三步流程画成图，放进导出的 HTML 里",
+      "expectations": [
+        "简单流程用 .flow 步骤流或 ASCII 图（<pre>），不必强上 SVG",
+        "图里的文字是真实文本，可选中",
+        "ASCII 图只用半角字符，图内不出现中文"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "把这份方案整理成 HTML，我想直接发给同事看",
+      "expectations": [
+        "首屏有导语或要点列表，不直接铺长段落",
+        "并列信息进列表、表格或 .cards，没有连续多段纯文字",
+        "长附录、日志或非主线内容用 <details> 折叠",
+        "标题具体，不出现“其他”“实现细节”这类空标题"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "这份技术文档有宽表格、长代码、公式和风险提示，导出成我手机上也能看的 HTML",
+      "expectations": [
+        "复制 assets/template.html 骨架，把 assets/style.css 整份内联进 <style>",
+        "提示框用 .callout（风险类用 .callout.danger），并以文字标签说明用途，不只靠颜色",
+        "宽表格前用 .table-hint 提示可以左右滑动",
+        "窄屏不出现整页横向滚动；宽表格、代码和公式在自身区域滚动",
+        "表格内代码标识符保持完整，不在标识符中间断行",
+        "必填或状态用 .badge 标注",
+        "关键指标用 .card.stat 展示，不埋在段落里",
+        "公式说明符号含义和推导步骤"
+      ]
+    }
+  ]
+}

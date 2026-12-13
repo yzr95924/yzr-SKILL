@@ -8,7 +8,7 @@
 - `yzr-skill-management`（元）—— 创建 / 改进 / 审计 skill 本身，维护骨架标准
 - `yzr-coding-style` —— 公共代码风格规则集（写代码时遵循 + 巡检时当标尺；多模型交叉评审）
 - `yzr-writing-style` —— 公共写作风格规则集（写作时遵循 + 审计时当标尺；多模型交叉评审）
-- `yzr-md-to-html` —— 本地 md 转自包含 HTML（深色主题 + 侧边栏 + 公式 / mermaid）
+- `yzr-html-export` —— 内容导出成自包含 HTML（深色主题 + 侧边栏 + 公式 / 图示）
 - `yzr-feature-doc` —— 功能 / 特性过程文档（设计、实现方案、测试、SFMEA 分析、trace 分析、灰度方案、决策日志）
 - `yzr-memory-management` —— 项目记忆管理（MEMORY/ 沉淀 · 体检 · 防腐化防膨胀）
 
