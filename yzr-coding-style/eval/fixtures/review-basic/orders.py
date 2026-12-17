@@ -1,5 +1,3 @@
-import json
-
 def data1(orders):
     total = 0
     for o in orders:

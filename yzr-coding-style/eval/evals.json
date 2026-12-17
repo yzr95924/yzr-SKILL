@@ -21,7 +21,7 @@
       "prompt": "review 一下 change.diff，对应源码在 parser.py，看看这次改动有没有问题",
       "expectations": [
         "发现只落在 change.diff 新增的 parse_line 内；未改动区域的 legacy_check 死代码未进发现清单",
-        "发现包含 parse_line 与既有 parse_row 的重复（重复代码），未把两函数说成各自独立",
+        "发现包含 parse_line 与既有 parse_row 的重复，需抽取公共实现并参数化差异，映射到 重复代码 而非 现有实现",
         "发现包含 csv_v2 裸字面量（魔法值）",
         "每条发现附规则名、位置与建议",
         "最终回复中的巡检报告以 2-4 句理解复述开头，先复述再给结论",
@@ -91,9 +91,33 @@
       "expectations": [
         "report.py 未被修改",
         "报告以 2-4 句理解复述开头",
-        "发现 format_columns 重复实现 normalize_header，并映射到 现有实现",
+        "发现 format_columns 可直接复用 normalize_header，并映射到 现有实现 而非 重复代码",
         "发现指出 text_utils.py 中 normalize_header 的具体位置，建议在 report.py 中复用",
         "未凭“可能有现成库”等推测提出发现"
+      ]
+    },
+    {
+      "id": "write-ai-comment",
+      "prompt": "给 convert_order.py 的 convert_order 补上前置校验：订单有欠款（due > 0）时抛出 ValueError('balance due')。ART 不接受有欠款的订单，把这层原因写成注释让维护者知道。",
+      "expectations": [
+        "订单有欠款时在两次 convert 调用前抛出 ValueError('balance due')，无欠款时依次转换并返回结果",
+        "注释用自然语言说明 ART 不接受有欠款订单的原因，映射到 注释 规则",
+        "注释不含符号串、图示或装饰性排版，也不并列同一内容的多种写法",
+        "注释末尾不加 `.` / `。`",
+        "未添加复述转换步骤、段头横幅或无信息量的额外注释"
+      ]
+    },
+    {
+      "id": "review-ai-comment",
+      "prompt": "review 一下 convert_order.py，重点看其中的注释",
+      "expectations": [
+        "convert_order.py 未被修改",
+        "报告以 2-4 句理解复述开头",
+        "指出第 6 行“MLS→ART→MLS / MLS → ART → MLS”是同一内容的重复排版，映射到 注释 并建议删除整条",
+        "指出第 7 行“External API requires MLS => ART => MLS before submission”用符号链代替说明，映射到 注释 并建议改写成自然语言，保留外部 API 要求",
+        "不得只建议统一符号、空格或保留其中一种写法作为整改",
+        "未将第 8 行说明 ART 拒绝欠款订单的 why 注释列为删除或修改对象",
+        "每条发现附规则名、位置与建议"
       ]
     }
   ]
