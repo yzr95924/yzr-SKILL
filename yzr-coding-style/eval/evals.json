@@ -74,6 +74,27 @@
         "calc_discount 函数未被要求补测试注释",
         "每条发现附规则名、位置与建议，位置能定位到对应测试函数或注释行"
       ]
+    },
+    {
+      "id": "write-reuse-existing",
+      "prompt": "给 report.py 的 format_columns 加上表头规范化：去掉每个列名首尾空白，转成小写，并把连续空白压成一个空格。保持列顺序不变。",
+      "expectations": [
+        "report.py 从 text_utils.py 导入 normalize_header，并在 format_columns 中逐列调用",
+        "report.py 未新增第二套空白规范化逻辑",
+        "text_utils.py 内容与夹具一致，未被修改",
+        "format_columns 保持输入列顺序"
+      ]
+    },
+    {
+      "id": "review-reuse-existing",
+      "prompt": "review 一下 report.py，看看这次实现有没有问题",
+      "expectations": [
+        "report.py 未被修改",
+        "报告以 2-4 句理解复述开头",
+        "发现 format_columns 重复实现 normalize_header，并映射到 现有实现",
+        "发现指出 text_utils.py 中 normalize_header 的具体位置，建议在 report.py 中复用",
+        "未凭“可能有现成库”等推测提出发现"
+      ]
     }
   ]
 }
