@@ -198,6 +198,9 @@ th, td { border: 1px solid var(--border); padding: 6px 13px; text-align: left; m
 th code, td code { white-space: nowrap; }
 th { background: var(--table-header-bg); color: var(--text-heading); font-weight: 600; }
 tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.025); }
+/* 悬停高亮须排在斑马纹之后：两者优先级相同（0-1-2），靠源码顺序取胜 */
+tbody tr:hover { background: rgba(255, 255, 255, 0.05); }
+td { font-variant-numeric: tabular-nums; }
 img { max-width: 100%; height: auto; }
 input[type="checkbox"] { margin-right: 0.4em; }
 details { margin: 1em 0; }
@@ -219,9 +222,10 @@ figcaption { color: var(--text-muted); font-size: 0.9em; text-align: center; mar
   background: var(--bg-secondary);
   border-radius: 0 6px 6px 0;
 }
-.callout.info { border-left-color: var(--link); }
-.callout.warn { border-left-color: var(--attention); }
-.callout.danger { border-left-color: var(--danger); }
+.callout.info { border-left-color: var(--link); background: rgba(88, 166, 255, 0.08); }
+.callout.warn { border-left-color: var(--attention); background: rgba(227, 179, 65, 0.08); }
+.callout.danger { border-left-color: var(--danger); background: rgba(248, 81, 73, 0.08); }
+.callout.ok { border-left-color: var(--ok); background: rgba(63, 185, 80, 0.08); }
 
 /* 展示组件：收纳盒（正文折叠区 / 卡片 / 步骤节点）、元信息、指标、标签、步骤流 */
 .content details, .card, .flow-node {
